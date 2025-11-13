@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -72,23 +72,29 @@
         <h2>Редактировать задачу</h2>
         <form method="POST">
             {% csrf_token %}
+
             <label>Название:</label>
             <input type="text" name="title" value="{{ task.title }}" required>
 
             <label>Описание:</label>
             <textarea name="description" rows="4">{{ task.description }}</textarea>
 
+            <label>Срок выполнения:</label>
+            <input type="date" name="due_date" value="{{ task.due_date|date:'Y-m-d' }}">
+
             <label>Категория:</label>
             <select name="category" required>
                 {% for category in categories %}
-                <option value="{{ category.id }}" {% if task.category.id == category.id %}selected{% endif %}>
-                    {{ category.name }}
-                </option>
+                    <option value="{{ category.id }}" {% if task.category.id == category.id %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
                 {% endfor %}
             </select>
 
             <div class="checkbox">
-                <label><input type="checkbox" name="is_done" {% if task.is_done %}checked{% endif %}> Завершена</label>
+                <label>
+                    <input type="checkbox" name="is_done" {% if task.is_done %}checked{% endif %}> Завершена
+                </label>
             </div>
 
             <button type="submit" class="btn">💾 Сохранить изменения</button>

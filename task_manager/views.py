@@ -11,11 +11,15 @@ def task_create_view(request):
 
     if request.method == 'POST':
         title = request.POST.get('title', '')
+        description = request.POST.get('description', '')
+        due_date = request.POST.get('due_date', None)
         category_id = request.POST.get('category')
         category = Category.objects.get(id=category_id) if category_id else None
 
         Task.objects.create(
             title=title,
+            description=description,
+            due_date=due_date,
             category=category,
             is_done=False
         )
@@ -29,6 +33,8 @@ def task_update_view(request, pk):
 
     if request.method == 'POST':
         task.title = request.POST['title']
+        task.description = request.POST.get('description', '')
+        task.due_date = request.POST.get('due_date', None)
         category_id = request.POST['category']
         task.category = Category.objects.get(id=category_id)
         task.is_done = 'is_done' in request.POST

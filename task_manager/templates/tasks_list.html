@@ -21,7 +21,7 @@
         }
 
         .container {
-            max-width: 850px;
+            max-width: 950px;
             margin: 30px auto;
             background: white;
             padding: 25px 30px;
@@ -44,6 +44,7 @@
         th, td {
             padding: 10px 12px;
             text-align: left;
+            vertical-align: top;
         }
 
         th {
@@ -111,7 +112,7 @@
 
         .create-btn {
             display: block;
-            width: 220px;
+            width: 250px;
             margin: 25px auto 0;
             background-color: #4a6cf7;
             color: white;
@@ -145,6 +146,8 @@
         <table>
             <tr>
                 <th>Название</th>
+                <th>Описание</th>
+                <th>Срок выполнения</th>
                 <th>Категория</th>
                 <th>Статус</th>
                 <th>Создана</th>
@@ -153,6 +156,8 @@
             {% for task in tasks %}
             <tr>
                 <td>{{ task.title }}</td>
+                <td>{{ task.description|default:"—" }}</td>
+                <td>{% if task.due_date %}{{ task.due_date|date:"d.m.Y" }}{% else %}—{% endif %}</td>
                 <td class="category">{{ task.category.name }}</td>
                 <td>
                     {% if task.is_done %}
@@ -164,8 +169,7 @@
                 <td>{{ task.created_at|date:"d.m.Y H:i" }}</td>
                 <td>
                     <div class="actions">
-<a href="{% url 'task_update' task.id %}" class="btn btn-update">Update</a>
-
+                        <a href="{% url 'task_update' task.id %}" class="btn btn-update">Update</a>
                         <a href="{% url 'task_delete' task.id %}" class="btn btn-delete">Delete</a>
                     </div>
                 </td>
