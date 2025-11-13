@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4a6cf7;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eef2ff;
+            color: #333;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9ff;
+        }
+
+        tr:hover {
+            background-color: #eef2ff;
+            transition: 0.2s;
+        }
+
+        .status {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .new { background-color: #e0f7fa; color: #00695c; }
+        .in_progress { background-color: #fff3e0; color: #ef6c00; }
+        .done { background-color: #e8f5e9; color: #2e7d32; }
+
+        .category {
+            color: #4a6cf7;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-update {
+            background-color: #ffb300;
+        }
+
+        .btn-update:hover {
+            background-color: #e6a200;
+        }
+        
+        .btn-delete {
+            background-color: #e53935;
+        }
+
+        .btn-delete:hover {
+            background-color: #c62828;
+        }
+
+        .create-btn {
+            display: block;
+            width: 220px;
+            margin: 25px auto 0;
+            background-color: #4a6cf7;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .create-btn:hover {
+            background-color: #3b55d1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <header>Task Manager</header>
+
+    <div class="container">
+        <h2>Список задач</h2>
+
+        {% if tasks %}
+        <table>
+            <tr>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Статус</th>
+                <th>Создана</th>
+                <th>Действия</th>
+            </tr>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td class="category">{{ task.category.name }}</td>
+                <td>
+                    {% if task.is_done %}
+                        <span class="status done">Завершена</span>
+                    {% else %}
+                        <span class="status new">Новая</span>
+                    {% endif %}
+                </td>
+                <td>{{ task.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <div class="actions">
+<a href="{% url 'task_update' task.id %}" class="btn btn-update">Update</a>
+
+                        <a href="{% url 'task_delete' task.id %}" class="btn btn-delete">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="text-align:center; color:#666;">Пока нет задач 😴</p>
+        {% endif %}
+
+        <a href="{% url 'task_create' %}" class="create-btn">➕ Создать новую задачу</a>
+    </div>
+
+    <div class="footer">
+        © {{ now|date:"Y" }} Task Manager | Django Project
+    </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать задачу</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            color: #444;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #3b5de3;
+        }
+        .back {
+            text-align: center;
+            margin-top: 10px;
+        }
+        a {
+            color: #4a6cf7;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .checkbox {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Редактировать задачу</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Название:</label>
+            <input type="text" name="title" value="{{ task.title }}" required>
+
+            <label>Описание:</label>
+            <textarea name="description" rows="4">{{ task.description }}</textarea>
+
+            <label>Категория:</label>
+            <select name="category" required>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if task.category.id == category.id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <div class="checkbox">
+                <label><input type="checkbox" name="is_done" {% if task.is_done %}checked{% endif %}> Завершена</label>
+            </div>
+
+            <button type="submit" class="btn">💾 Сохранить изменения</button>
+        </form>
+
+        <div class="back">
+            <a href="{% url 'task_list' %}">← Назад к списку</a>
+        </div>
+    </div>
+</body>
+</html>
